@@ -1,0 +1,65 @@
+{
+  "name": "@bhaumikmistry/slop-detector",
+  "version": "0.1.0",
+  "description": "Score text 0-100 on how AI-written it looks, and get back the exact lines that scored. Dependency-free heuristics ported from the not-ai skill.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Bhaumik Mistry",
+  "homepage": "https://github.com/bhaumikmistry/slop-detector#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bhaumikmistry/slop-detector.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bhaumikmistry/slop-detector/issues"
+  },
+  "keywords": [
+    "ai-detection",
+    "ai-text",
+    "slop",
+    "writing",
+    "heuristics",
+    "linter",
+    "prose",
+    "not-ai"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "slop-detector": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node build.mjs && tsc -p tsconfig.build.json",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "esbuild": "^0.23.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

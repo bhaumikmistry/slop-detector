@@ -1,0 +1,6 @@
+# `files` in package.json is the allowlist; this is belt and braces.
+src/
+test/
+build.mjs
+tsconfig*.json
+.github/
