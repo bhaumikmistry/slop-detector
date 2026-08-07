@@ -1,4 +1,4 @@
-# @bhaumikmistry/slop-detector
+# @slop-detector/slop-detector
 
 Score text 0–100 on how AI-written it looks — and get back **the exact lines
 that scored**, not just a number.
@@ -8,11 +8,11 @@ scoring curve, which means it is fast, deterministic, auditable, and runs
 anywhere JavaScript runs.
 
 ```bash
-npm install @bhaumikmistry/slop-detector
+npm install @slop-detector/slop-detector
 ```
 
 ```ts
-import { detectAiText } from "@bhaumikmistry/slop-detector";
+import { detectAiText } from "@slop-detector/slop-detector";
 
 const r = detectAiText(
   "In the realm of technology, this groundbreaking platform serves as a testament to innovation."
@@ -59,7 +59,7 @@ applicants. Use it on your own drafts, where a high score means "go edit this".
 ## CLI
 
 ```bash
-npx @bhaumikmistry/slop-detector "Let's delve into this vibrant tapestry of ideas."
+npx @slop-detector/slop-detector "Let's delve into this vibrant tapestry of ideas."
 ```
 
 ```

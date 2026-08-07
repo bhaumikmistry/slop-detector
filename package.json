@@ -1,5 +1,5 @@
 {
-  "name": "@bhaumikmistry/slop-detector",
+  "name": "@slop-detector/slop-detector",
   "version": "0.1.0",
   "description": "Score text 0-100 on how AI-written it looks, and get back the exact lines that scored. Dependency-free heuristics ported from the not-ai skill.",
   "type": "module",
