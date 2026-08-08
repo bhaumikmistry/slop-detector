@@ -1,7 +1,8 @@
 # @slop-detector/slop-detector
 
-Score text 0–100 on how AI-written it looks — and get back **the exact lines
-that scored**, not just a number.
+Score text 0–100 on how much it reads like **slop** — promotional, essay-like,
+machine-flavoured prose — and get back **the exact lines that scored**, not just
+a number.
 
 No dependencies. No network calls. No model. It is a few hundred regexes and a
 scoring curve, which means it is fast, deterministic, auditable, and runs
@@ -45,16 +46,26 @@ Deliberately **not** covered, because they need document structure or
 document-length statistics: title case in headings, mechanical boldface,
 inline-header lists, outline rigidity, and elegant variation.
 
-## A warning worth reading
+## What it does and does not do — measured
 
-This is a **heuristic estimate, not proof of authorship.** It detects *writing
-patterns*, and the mapping from patterns to authorship is loose in both
-directions: a person who writes in marketing register will score high, and an
-AI told to write plainly will score zero. A high score means "this reads like
-machine writing", nothing more.
+This is **not an AI detector.** It was tested against 3,500 AI-generated tweets
+from seven models and 20,000 real human tweets. The results, in full, are in
+[EVALUATION.md](EVALUATION.md):
 
-Do not use it to accuse anyone of anything — particularly not students or job
-applicants. Use it on your own drafts, where a high score means "go edit this".
+| | Measured |
+|---|---|
+| False positives on 20,000 real human tweets | **0.04%** at `≥25`, **0%** at `≥50` |
+| Recall on marketing / essay register | **~75%** |
+| Recall on AI writing ordinary tweets | **0.2%** |
+
+It reliably finds slop register and is close to incapable of falsely accusing a
+human. It is **blind to AI that writes concisely or casually**, which is most AI
+text on social media — 97% of a 500-tweet set from a current model scored zero.
+
+The score answers *"does this read like slop?"*, not *"was this written by a
+machine?"* Do not use it to accuse anyone of anything, and especially not
+students or job applicants. Use it on your own drafts, where a high score means
+"go edit this".
 
 ## CLI
 
