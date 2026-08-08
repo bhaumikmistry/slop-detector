@@ -3,6 +3,31 @@
 All notable changes to this package. Follows [Keep a Changelog](https://keepachangelog.com/)
 and [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] — 2026-08-08
+
+Documentation only. No API or scoring changes — a `0.1.0` caller can upgrade
+without touching anything.
+
+### Changed
+
+- **Reframed: this is a slop detector, not an AI detector.** The previous README
+  described the package as scoring "how AI-written text looks", which the
+  measurements do not support. It now describes what it does — flagging
+  promotional, essay-like, machine-flavoured register — and says plainly what it
+  misses.
+
+### Added
+
+- [`EVALUATION.md`](EVALUATION.md) — measured performance against four corpora
+  (20,000 real human tweets, 3,500 AI-generated tweets from seven models):
+  **0.04%** false positives at `>=25` and **0%** at `>=50`, roughly **75%**
+  recall on marketing register, but only **0.2%** on a current model writing
+  ordinary tweets, where 97% scored zero.
+- The structural alternative that was tried and rejected (AUC 0.870 vs 0.552,
+  but it cannot show its work and penalises careful writers), and two
+  measurement traps found in a public dataset — both of which produce
+  flatteringly high accuracy figures.
+
 ## [0.1.0] — 2026-08-04
 
 First release. Extracted from the Slop Detector browser extension, where the
